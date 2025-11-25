@@ -49,6 +49,12 @@ async function run() {
       const result = await cursor.toArray()
       res.send(result)
     });
+    app.get("/latestGames", async (req, res) => {
+
+      const cursor = gamesCollection.find().limit(8);
+      const result = await cursor.toArray()
+      res.send(result)
+    });
 
     app.get("/games/:id", async(req, res)=>{
         const id = req.params.id
